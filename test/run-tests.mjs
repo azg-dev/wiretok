@@ -21,6 +21,7 @@ import {
   PLUGIN_DIR,
   ROOT_DIR,
   UI_DIR,
+  VERSION,
   maskIdentifier,
   maskWorkspacePath,
   normalizeModelId,
@@ -629,7 +630,7 @@ try {
       // 1. /api/health
       const health = await (await localFetch(`${base}/api/health`)).json();
       assert.equal(health.ok, true);
-      assert.equal(health.version, '0.2.0');
+      assert.equal(health.version, VERSION);
 
       // 2. /api/overview (era=all & era=live)
       const ovAll = await (await localFetch(`${base}/api/overview?era=all`)).json();
