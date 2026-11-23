@@ -60,6 +60,8 @@ No cloud sync. No binary patches. Zero npm runtime packages.
 | :--- | :--- | :--- |
 | **Antigravity 2.0 / IDE / CLI** | Official plugin lifecycle hooks (`SessionStart`, `PreInvocation`, `PostInvocation`, `Stop`) + local metadata | Active vs. idle/killed sessions, subagent/swarm trees, context occupancy, tokens, cache reads |
 | **OpenCode** | Local SQLite (`opencode.db`, dual v1 + v2 schema + compaction turns) | Per-message tokens, cache hits, compaction turns, part-level `TTFT` & tool-pause-excluded `tok/s` |
+| **DeepSeek Harness (dsh)** | Local session logs (`$DSH_HOME/sessions`, raw JSONL **and** zstd frames, read-only) | Per-step tokens (in/out/cache read/cache write/reasoning), stream-span `tok/s`, compaction events, model switches |
+| **Command Code (`cmd`)** | Local session transcripts (`~/.commandcode/projects`, read-only) | Per-message tokens, cache read/write, routed provider/model, per-turn latency |
 | **Claude Code** | Passive local session logs (read-only) | Input/output tokens, ephemeral cache read/write, session history |
 | **OpenAI Codex CLI** | Passive local session files (read-only) | Token counters, reasoning tokens, context occupancy |
 | **OmniRoute** | Local SQLite (strict non-secret column allowlist) | Per-connection token totals, provider costs, routing history |
@@ -89,7 +91,7 @@ node --no-warnings bin/wiretok.mjs init
 node --no-warnings bin/wiretok.mjs web --port 19840
 ```
 
-**Windows 1-Click Launch:** Double-click `Wiretok Baslat.cmd` (starts detached in the background and opens your browser; stop anytime with `Wiretok Durdur.cmd`).
+**Windows 1-Click Launch:** Double-click `Wiretok Baslat.cmd` (starts detached in the background and opens your browser; stop anytime with `Wiretok Durdur.cmd`). English launchers also ship: `Wiretok Start.cmd` / `Wiretok Stop.cmd`.
 
 ### Antigravity 2.0 Global Plugin (Update-Proof)
 

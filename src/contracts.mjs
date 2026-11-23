@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __contractsDir = path.dirname(fileURLToPath(import.meta.url));
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0-ash.1';
 export const ROOT_DIR = path.resolve(__contractsDir, '..');
 export const DATA_DIR = process.env.WIRETOK_DATA_DIR
   ? path.resolve(process.env.WIRETOK_DATA_DIR)
@@ -42,6 +42,8 @@ export const SOURCE_TOOLS = /** @type {const} */ ([
   'claude-code',
   'codex',
   'opencode',
+  'dsh',
+  'command-code',
   'tee-proxy',
   'manual-ingest',
 ]);
@@ -79,6 +81,19 @@ export function getLocalSourcePaths() {
     path.join(appData, 'opencode'),
     ...extraOpencode,
   ];
+  const extraDsh = (process.env.WIRETOK_DSH_DIRS || '')
+    .split(path.delimiter)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // DeepSeek Harness: $DSH_HOME/sessions, defaulting to ~/.dsh/sessions.
+  const dshHome = process.env.DSH_HOME || path.join(home, '.dsh');
+  const dshSessionsDirs = [path.join(dshHome, 'sessions'), ...extraDsh];
+  const extraCommandCode = (process.env.WIRETOK_COMMANDCODE_DIRS || '')
+    .split(path.delimiter)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // Command Code CLI (`cmd`): ~/.commandcode/projects (per-project transcripts).
+  const commandcodeProjectsDirs = [path.join(home, '.commandcode', 'projects'), ...extraCommandCode];
   return {
     home,
     geminiDir: path.join(home, '.gemini'),
@@ -95,6 +110,8 @@ export function getLocalSourcePaths() {
     claudeProjectsDir: path.join(home, '.claude', 'projects'),
     codexSessionsDir: path.join(home, '.codex', 'sessions'),
     opencodeDirs: [...new Set(opencodeDirs)],
+    dshSessionsDirs: [...new Set(dshSessionsDirs)],
+    commandcodeProjectsDirs: [...new Set(commandcodeProjectsDirs)],
   };
 }
 

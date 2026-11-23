@@ -10,9 +10,11 @@
 import { collectAntigravity } from './antigravity.mjs';
 import { collectOmniroute } from './omniroute.mjs';
 import { collectClaudeCode, collectCodex, collectOpencode, collect9Router, collectIngest } from './external.mjs';
+import { collectDsh } from './dsh.mjs';
+import { collectCommandCode } from './commandcode.mjs';
 import { debugLog, insertAdaptive, num, setCursor, sha1, tableColumns } from './util.mjs';
 
-export { collectAntigravity, collectOmniroute, collectClaudeCode, collectCodex, collectOpencode, collect9Router, collectIngest };
+export { collectAntigravity, collectOmniroute, collectClaudeCode, collectCodex, collectOpencode, collect9Router, collectIngest, collectDsh, collectCommandCode };
 
 export const COLLECTORS = /** @type {const} */ ([
   { id: 'antigravity', run: collectAntigravity },
@@ -20,6 +22,8 @@ export const COLLECTORS = /** @type {const} */ ([
   { id: 'claude-code', run: collectClaudeCode },
   { id: 'codex', run: collectCodex },
   { id: 'opencode', run: collectOpencode },
+  { id: 'dsh', run: collectDsh },
+  { id: 'command-code', run: collectCommandCode },
   { id: '9router', run: collect9Router },
   { id: 'ingest', run: collectIngest },
 ]);

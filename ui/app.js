@@ -165,6 +165,8 @@
     ['claude-code', 'Claude Code'],
     ['codex', 'Codex'],
     ['opencode', 'OpenCode'],
+    ['dsh', 'DeepSeek Harness'],
+    ['command-code', 'Command Code'],
     ['tee-proxy', 'Tee Proxy'],
     ['manual-ingest', 'Manual Ingest'],
   ];
@@ -3359,6 +3361,8 @@
     ['claude-code', 'Claude Code', 'int.claudeCode', 'terminal'],
     ['codex', 'Codex', 'int.codex', 'terminal'],
     ['opencode', 'OpenCode', 'int.opencode', 'terminal'],
+    ['dsh', 'DeepSeek Harness', 'int.dsh', 'terminal'],
+    ['command-code', 'Command Code', 'int.commandCode', 'terminal'],
     ['tee-proxy', 'Tee Proxy (:19841)', 'int.teeProxy', 'radio'],
   ];
 

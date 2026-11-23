@@ -431,6 +431,8 @@
       'int.claudeCode': 'Reads token and cache metrics from Claude Code session logs (read-only).',
       'int.codex': 'Reads token counters and context occupancy from Codex CLI session files.',
       'int.opencode': 'Reads per-message tokens, compaction, and part-level timing from OpenCode v1/v2 SQLite.',
+      'int.dsh': 'Reads DeepSeek Harness (dsh) session logs, including zstd-compressed ones, with token, cache, and compaction usage (read-only).',
+      'int.commandCode': 'Reads Command Code (cmd) session transcripts with per-message token and cache usage (read-only).',
       'int.teeProxy': 'Captures live SSE streams via transparent local proxy for TTFT, tok/s, and wire fingerprints.',
 
       'exp.title': 'Export',
@@ -973,6 +975,8 @@
       'int.claudeCode': 'Claude Code oturum günlüklerinden token ve önbellek verisini okur (yalnızca okuma).',
       'int.codex': 'Codex oturum dosyalarından token sayaçlarını ve bağlam doluluğunu okur.',
       'int.opencode': 'OpenCode v1/v2 yerel depolamasından mesaj başı kullanım ve hız verisini okur.',
+      'int.dsh': 'DeepSeek Harness (dsh) oturum günlüklerini (zstd sıkıştırmalı dahil) token, önbellek ve sıkıştırma kullanımıyla okur (yalnızca okuma).',
+      'int.commandCode': 'Command Code (cmd) oturum kayıtlarını mesaj başı token ve önbellek kullanımıyla okur (yalnızca okuma).',
       'int.teeProxy': 'Yerel şeffaf proxy ile canlı SSE akışını yakalar; TTFT ve parmak izi ölçer.',
 
       'exp.title': 'Dışa Aktar',

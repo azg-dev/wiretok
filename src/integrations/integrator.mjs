@@ -17,7 +17,7 @@ import { DEFAULT_TEE_PORT, DEFAULT_WEB_PORT, ROOT_DIR, getLocalSourcePaths } fro
 import { debugLog, exists, hasTable, openReadOnly, statSafe } from '../collectors/util.mjs';
 import { findOpencodeDb } from '../collectors/external.mjs';
 
-export const INTEGRATION_TOOLS = ['claude-code', 'codex', 'opencode', 'omniroute', '9router', 'tee-proxy', 'antigravity'];
+export const INTEGRATION_TOOLS = ['claude-code', 'codex', 'opencode', 'dsh', 'command-code', 'omniroute', '9router', 'tee-proxy', 'antigravity'];
 
 const TP_BIN = path.join(ROOT_DIR, 'bin', 'wiretok.mjs');
 const PORTABLE_STATUSLINE_COMMAND = `node --no-warnings "${TP_BIN}" status --oneliner`;
@@ -250,6 +250,52 @@ function configurePassive(tool, statusFn, extra = {}) {
   return { ok: true, tool, applied: false, changed: false, snippet: st.snippet, preview: st.snippet, backupPath: null, message: `${st.label}: passive integration — nothing to write. ${st.notes[0] || ''}`.trim(), ...extra };
 }
 
+/* ---------------- DeepSeek Harness (dsh) ---------------- */
+
+function statusDsh() {
+  const paths = getLocalSourcePaths();
+  const found = (paths.dshSessionsDirs || []).filter((d) => exists(d));
+  return {
+    tool: 'dsh',
+    label: 'DeepSeek Harness',
+    detected: found.length > 0,
+    configured: found.length > 0,
+    status: found.length ? 'configured' : 'not_found',
+    apply_supported: false,
+    paths: { sessions: found[0] || paths.dshSessionsDirs?.[0] },
+    snippet: `# optional request-level capture: point a dsh provider's base URL at the tee-proxy\n# $DSH_HOME/profiles/<profile>/cordis.patch.yml -> baseURL: http://127.0.0.1:${DEFAULT_TEE_PORT}/v1`,
+    notes: [
+      found.length
+        ? `dsh session logs detected at ${found[0]} (read-only: session*.jsonl[.zstd] only; .credentials.yaml is never read).`
+        : 'No dsh sessions root found (~/.dsh/sessions or $DSH_HOME/sessions).',
+      'No file is modified for dsh; collection is passive. Extra roots: WIRETOK_DSH_DIRS.',
+    ],
+  };
+}
+
+/* ---------------- Command Code (cmd) ---------------- */
+
+function statusCommandCode() {
+  const paths = getLocalSourcePaths();
+  const found = (paths.commandcodeProjectsDirs || []).filter((d) => exists(d));
+  return {
+    tool: 'command-code',
+    label: 'Command Code',
+    detected: found.length > 0,
+    configured: found.length > 0,
+    status: found.length ? 'configured' : 'not_found',
+    apply_supported: false,
+    paths: { projects: found[0] || paths.commandcodeProjectsDirs?.[0] },
+    snippet: `# optional request-level capture: route a BYOK provider through the tee-proxy\n# ~/.commandcode/providers.json -> "baseURL": "http://127.0.0.1:${DEFAULT_TEE_PORT}/v1"`,
+    notes: [
+      found.length
+        ? `Command Code transcripts detected at ${found[0]} (read-only: session .jsonl + title sidecars only; auth.json/providers.json are never read).`
+        : 'No Command Code transcripts found (~/.commandcode/projects).',
+      'No file is modified for Command Code; collection is passive. Extra roots: WIRETOK_COMMANDCODE_DIRS.',
+    ],
+  };
+}
+
 /* ---------------- OmniRoute / 9Router / tee-proxy / Antigravity ---------------- */
 
 function statusOmniroute() {
@@ -336,6 +382,8 @@ const STATUS_FNS = {
   '9router': status9Router,
   'tee-proxy': statusTee,
   antigravity: statusAntigravity,
+  dsh: statusDsh,
+  'command-code': statusCommandCode,
 };
 
 export function getIntegrationStatus() {
@@ -390,6 +438,10 @@ export function configureIntegration(tool, opts = {}) {
         return configureCodex({ apply });
       case 'opencode':
         return configurePassive(tool, statusOpencode);
+      case 'dsh':
+        return configurePassive(tool, statusDsh);
+      case 'command-code':
+        return configurePassive(tool, statusCommandCode);
       case 'omniroute':
         return configurePassive(tool, statusOmniroute);
       case '9router':
